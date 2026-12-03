@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "ScholarGraph VN",
-  "updated_at": "2026-12-03T15:38:10+07:00",
+  "updated_at": "2026-12-03T15:46:14+07:00",
   "phase": "M7",
   "stage": "vn_v2_dev_received_awaiting_six_rater_notes",
   "active_tasks": [
@@ -57,11 +57,11 @@
     "VN query set v2 (ADR-023) replaces v1 for evaluation; Opus-MT mistranslates some v2 queries (dev:001, dev:007, test:017) — reference only, annotators judge the Vietnamese text."
   ],
   "last_verification": {
-    "checked_at": "2026-12-02T17:46:12+07:00",
+    "checked_at": "2026-12-03T15:46:14+07:00",
     "command": "./scripts/check_project.ps1",
     "exit_code": 0,
     "task_count": 53,
-    "scope": "Board, DAG, 610 liên kết, 53 routes, 82 phiên. Bộ test VN liên quan: 23 passed."
+    "scope": "620 liên kết, 84 phiên. 1615 test ở lượt toàn suite, 31 test liên quan ở lượt sau chỉnh sửa. Browser smoke PASS. Commit sản phẩm 544a0ce đã xác minh trên GitHub main."
   },
   "active_experiments": [],
   "last_machine_experiment": {

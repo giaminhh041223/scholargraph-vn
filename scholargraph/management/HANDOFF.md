@@ -2,7 +2,7 @@
 
 NEXT_TASK: SG-033
 
-Đồng đội là người chấm. Bản tra cứu sáu dòng dev của A nằm ở `data/annotations/v2/intake_20261202/REVIEW_A.md` trên máy làm việc. Bổ sung lý do, đo agreement trước phân xử, rồi mới chọn cấu hình dev. Cần ghi nhận thời điểm chấm/xem test. SG-030 đã có bảng tổng hợp 24 ca để hai thành viên đọc và ghi joint note. EXT-10 đã nghiệm thu R4. [Vòng kiểm tra và phát hành](logs/SESSION-20261203-112-CODEX.md).
+Đồng đội là người chấm. Bản tra cứu sáu dòng dev của A nằm ở `data/annotations/v2/intake_20261202/REVIEW_A.md` trên máy làm việc. Bổ sung lý do, đo agreement trước phân xử, rồi mới chọn cấu hình dev. Cần ghi nhận thời điểm chấm/xem test. SG-030 đã có bảng tổng hợp 24 ca để hai thành viên đọc và ghi joint note. EXT-10 đã nghiệm thu R4. Đã phát hành mã sản phẩm 544a0ce lên GitHub main và kiểm tra ref từ xa. [Vòng kiểm tra và phát hành](logs/SESSION-20261203-112-CODEX.md).
 
 # Tiếp nhận hai bản xuất v2 ngày 2026-12-02
 

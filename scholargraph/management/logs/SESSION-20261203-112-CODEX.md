@@ -18,3 +18,11 @@ Edge headless qua Playwright và Uvicorn cục bộ: tìm diabetes, lọc diabet
 - SG-033: tạo phiếu tra cứu A cục bộ trong thư mục intake, gồm sáu truy vấn/tiêu đề ứng với sáu dòng cần ghi lý do. Người dùng xác nhận đồng đội là người chấm. Mốc thời gian chấm/xem test vẫn chưa được xác nhận. SG-034 chờ phân xử dev và duyệt cấu hình.
 - EXT-10: 322 test lịch sử và pilot R4 đã có review độc lập PASS ở commit 1cee352. Đối chiếu bằng chứng và cập nhật trạng thái. Phiên này chạy lại verifier Public Search với PYTHONPATH=src: PASS, 156 hash trong manifest_hashes. verify_release.py kiểm 33 tệp freeze, verify_claims.py kiểm 8 claims và 9 số chính; Track C chưa đo.
 - Git đích là origin/main của scholargraph-vn. Raw labels, thư mục chấm độc lập, hồ sơ có mã sinh viên và bộ trọng số nằm ngoài gói phát hành mã nguồn. SG-042–045 còn phụ thuộc vào nghiệm thu học thuật và công việc của nhóm.
+
+## Kiểm chứng kết phiên
+
+- Lượt toàn suite bắt đầu trước các chỉnh sửa cuối: 1615 passed, 2 cảnh báo deprecation Starlette/httpx/AnyIO, 1019.35 s. Lượt kiểm tập trung sau chỉnh sửa trên test_reproduction_audit, test_ui tích hợp, test_public_routes và test_manage_vn_labels: 31 passed trong 40.01 s. Hai lượt có ca trùng nhau.
+- Chế độ --require-both-tracks ở CLI tái lập kiểm tra đủ kết quả văn bản và đồ thị cho bước nghiệm thu SG-042. Đây là kiểm thử công cụ. Hai thành viên còn phải ghi nhận lần chạy tái lập thật và diễn tập.
+- Bản browser_smoke.cjs trong commit chạy PASS qua Edge thật. Xuất mã, UI, cấu hình và hai manifest từ Git sang thư mục tạm, dùng venv dự án, kiểm tra ba trang cùng ba tài nguyên đều HTTP 200. Kiểm tra này không tải lại bộ trọng số trên máy mới.
+- verify_release.py PASS trên commit 544a0ce (33 tệp). verify_claims.py PASS sau chỉnh bản thảo báo cáo và slides. check_project.ps1 PASS: 53 task, 620 liên kết và 84 phiên.
+- Đã push fast-forward commit sản phẩm 544a0ce5cba8dbd6a71e56a3112bd2863e6579f0 lên GitHub main. Đã đọc lại ref remote khớp commit. Đích phát hành là kho GitHub, ứng dụng chạy bằng Uvicorn theo README.
