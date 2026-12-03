@@ -39,3 +39,6 @@ artifacts/vn_labeling_kit_SG033_v2.zip
 
 # Local intake contains independent ratings before adjudication and freeze.
 data/annotations/v2/intake_*/
+
+# Local public-search SQLite, response bodies and user library
+data/public_search/sol/

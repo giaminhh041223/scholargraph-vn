@@ -14,10 +14,17 @@ from scholargraph.public_search.contracts import (
     SearchEnvelope, SearchError, SearchRequest, error_http_status, unique_object,
 )
 from scholargraph.public_search.service import PublicSearchService, ServiceError
+from scholargraph.public_search.references import (
+    InvalidReferenceRequest, WorkNotFound, reference_page,
+)
+from scholargraph.public_search.openalex import OpenAlexSchemaError
+from scholargraph.public_search.contracts import load_config
+from scholargraph.public_search.transport import RateState, Transport, TransportError
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 router = APIRouter(prefix="/public", tags=["public-search"])
 _service: PublicSearchService | None = None
+_rate_state = RateState()
 
 
 def set_public_service(service: PublicSearchService | None) -> None:
@@ -29,8 +36,28 @@ def set_public_service(service: PublicSearchService | None) -> None:
 def get_public_service() -> PublicSearchService:
     global _service
     if _service is None:
-        _service = PublicSearchService(PROJECT_ROOT)
+        _service = PublicSearchService(PROJECT_ROOT, rate_state=_rate_state)
     return _service
+
+
+@router.get("/references/{work_id}")
+def public_references(work_id: str, offset: int = 0) -> JSONResponse:
+    try:
+        config = load_config(PROJECT_ROOT / "configs/public_search.json")
+    except (ValueError, OSError):
+        return JSONResponse({"detail": "Public search configuration unavailable"}, status_code=500)
+    try:
+        with Transport(config, rate_state=_rate_state) as transport:
+            page = reference_page(work_id, offset, transport)
+        return JSONResponse(page, headers={"Cache-Control": "private, max-age=300"})
+    except WorkNotFound:
+        return JSONResponse({"detail": "OpenAlex không tìm thấy bài này."}, status_code=404)
+    except InvalidReferenceRequest as exc:
+        return JSONResponse({"detail": str(exc)}, status_code=422)
+    except OpenAlexSchemaError as exc:
+        return JSONResponse({"detail": str(exc)}, status_code=502)
+    except TransportError as exc:
+        return JSONResponse({"detail": exc.error.message}, status_code=error_http_status([exc.error]))
 
 
 def _failure(exc: ServiceError) -> JSONResponse:

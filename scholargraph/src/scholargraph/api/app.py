@@ -68,6 +68,11 @@ def public_page(request: Request) -> Any:
     return templates.TemplateResponse(request, "public_search.html", {})
 
 
+@app.get("/explore", response_class=HTMLResponse, include_in_schema=False)
+def explore_references(request: Request) -> Any:
+    return templates.TemplateResponse(request, "explore.html", {})
+
+
 @app.get("/search")
 def search(q: str = Query(..., min_length=1),
            method: Literal["bm25", "dense", "hybrid"] = "bm25",

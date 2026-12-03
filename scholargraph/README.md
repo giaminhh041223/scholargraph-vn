@@ -15,6 +15,8 @@ Chuẩn bị môi trường, snapshot, chỉ mục và trọng số theo [hướ
 
 Mở `http://127.0.0.1:8000/` để tìm trên snapshot, `/public/ui` để tìm công khai và `/graph` để xem mạng trích dẫn. Tiến độ đánh giá tiếng Việt và điều kiện nộp bài được ghi ở [bàn giao](management/HANDOFF.md).
 
+Để khám phá tài liệu tham khảo online, mở `/explore` trên cùng máy chủ. Lần đầu dùng tìm kiếm công khai, đặt `$env:PYTHONPATH='src'` và chạy `.\.venv\Scripts\python.exe scripts/search_public.py --project-root . --config configs/public_search.json init-storage` trong thư mục `scholargraph`. [Kế hoạch phát triển và cách thử](docs/public_search/REFERENCE_DISCOVERY.md).
+
 ## Kiểm tra trước phát hành
 
 - **Backend** · Trong PowerShell đặt `$env:PYTHONPATH = 'src'`, chạy `.\.venv\Scripts\python.exe -m pytest tests -q -p no:cacheprovider` trên máy có đủ snapshot và chỉ mục.

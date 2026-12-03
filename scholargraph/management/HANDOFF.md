@@ -1,3 +1,9 @@
+# Khám phá tài liệu tham khảo · 03/12/2026
+
+NEXT_TASK: SG-033
+
+Mốc sản phẩm đầu tiên đã có luồng /explore → tìm seed online → xem reference → mở bài con. Kế tiếp là lưu snapshot/cạnh và kiểm replay theo [kế hoạch](../docs/public_search/REFERENCE_DISCOVERY.md). [Nhật ký thử nghiệm](logs/SESSION-20261203-113-CODEX.md).
+
 ## Kiểm tra sản phẩm và bàn giao ngày 03/12/2026
 
 NEXT_TASK: SG-033

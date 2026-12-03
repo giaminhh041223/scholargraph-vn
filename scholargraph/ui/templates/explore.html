@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Khám phá tài liệu tham khảo · ScholarGraph VN</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/explore.js"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Điều hướng"><a href="/">ScholarGraph VN</a><a href="/public/ui">Tìm kiếm công khai</a></nav>
+  <h1>Khám phá tài liệu tham khảo</h1>
+  <p class="sub">Tìm một bài trên OpenAlex để xem các công trình mà bài đó trích dẫn.</p>
+</header>
+<main>
+  <form action="/explore" role="search">
+    <label class="wide">Từ khóa hoặc tên bài báo
+      <input type="search" name="q" required maxlength="300">
+    </label>
+    <button type="submit">Tìm trên OpenAlex</button>
+  </form>
+  <section aria-labelledby="heading">
+    <h2 id="heading"></h2>
+    <p id="status" role="status"></p>
+    <div id="items"></div>
+    <nav id="more" aria-label="Phân trang"></nav>
+  </section>
+</main>
+</body>
+</html>
