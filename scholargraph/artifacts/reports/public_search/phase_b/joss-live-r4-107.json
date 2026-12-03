@@ -1,0 +1,123 @@
+{
+  "status": "PASS",
+  "code_commit": "1cee352ba0395ce06870c86ed86bce69f1a2fa56",
+  "cases": [
+    {
+      "mode": "new",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "scripts/crawl_public.py",
+        "--project-root",
+        ".",
+        "--config",
+        "configs/public_site_joss.json",
+        "--run-dir",
+        "data/public_search/joss/runs/live-r4-107"
+      ],
+      "exit_code": 0,
+      "elapsed_wall_seconds": 13.632477199993446,
+      "stdout_sha256": "adc08b22fa5156409cbb1ea2f15ac194239b61730162448a573cc3f290c176f1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "success",
+      "counters": {
+        "pages_fetched": 4,
+        "links_found": 40,
+        "duplicate_links": 20,
+        "papers_parsed": 3,
+        "unique_papers": 3,
+        "failed_attempted_calls": 0
+      },
+      "records_count": 3,
+      "dois": [
+        "10.21105/joss.08883",
+        "10.21105/joss.09260",
+        "10.21105/joss.09644"
+      ],
+      "titles": [
+        "HySoP: Hybrid Simulation with Particles",
+        "eratosthenes: Synchronizing archaeological chronologies with a focus on artifact types",
+        "Newtrinos.jl: A Julia Package for Global Analysis of Neutrino Data"
+      ],
+      "http_attempts": 5,
+      "http_successes": 5
+    },
+    {
+      "mode": "resume",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "scripts/crawl_public.py",
+        "--project-root",
+        ".",
+        "--config",
+        "configs/public_site_joss.json",
+        "--run-dir",
+        "data/public_search/joss/runs/live-r4-107",
+        "--resume"
+      ],
+      "exit_code": 0,
+      "elapsed_wall_seconds": 3.078604999987874,
+      "stdout_sha256": "c77d8ce12fcbc77c7ad20ed76934ff74d844b6cdd1edac3dfe3802aa8672d247",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "success",
+      "counters": {
+        "pages_fetched": 4,
+        "links_found": 40,
+        "duplicate_links": 20,
+        "papers_parsed": 3,
+        "unique_papers": 3,
+        "failed_attempted_calls": 0
+      },
+      "records_count": 3,
+      "dois": [
+        "10.21105/joss.08883",
+        "10.21105/joss.09260",
+        "10.21105/joss.09644"
+      ],
+      "titles": [
+        "HySoP: Hybrid Simulation with Particles",
+        "eratosthenes: Synchronizing archaeological chronologies with a focus on artifact types",
+        "Newtrinos.jl: A Julia Package for Global Analysis of Neutrino Data"
+      ],
+      "http_attempts": 6,
+      "http_successes": 6
+    },
+    {
+      "mode": "query",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "scripts/crawl_public.py",
+        "--project-root",
+        ".",
+        "--config",
+        "configs/public_site_joss.json",
+        "--run-dir",
+        "data/public_search/joss/runs/live-r4-107",
+        "--resume",
+        "--query",
+        "HySoP: Hybrid Simulation with Particles"
+      ],
+      "exit_code": 0,
+      "elapsed_wall_seconds": 1.8061760999989929,
+      "stdout_sha256": "ba8bb8b29efcb7fd4ddb796c549cab05cd3a93a697e54caa05b331c3b8e24dd3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "success",
+      "counters": {
+        "pages_fetched": 4,
+        "links_found": 40,
+        "duplicate_links": 20,
+        "papers_parsed": 3,
+        "unique_papers": 3,
+        "failed_attempted_calls": 0
+      },
+      "records_count": 1,
+      "dois": [
+        "10.21105/joss.08883"
+      ],
+      "titles": [
+        "HySoP: Hybrid Simulation with Particles"
+      ],
+      "http_attempts": 7,
+      "http_successes": 7
+    }
+  ]
+}

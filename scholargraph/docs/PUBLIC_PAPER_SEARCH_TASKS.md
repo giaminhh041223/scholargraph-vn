@@ -230,7 +230,7 @@ Trước nhận card, dependencies DONE và artifact/commit có thật. Implemen
 
 ### EXT-10 — Crawler HTML một site, giai đoạn B
 
-- IN_PROGRESS (user giao giai đoạn B ngày 2026-10-01); owner GEMINI high file-only R1/R2 → SOL high sửa R3; reviewer SOL high độc lập; deps 08 DONE, site JOSS/policy đã chốt ADR-022; dự trù 6–10 giờ.
+- DONE. Pilot R4, bộ hồi quy 322 ca và [review độc lập](../management/public_search/reviews/SOL/EXT10-107-R4.md) đã được đối chiếu.
 - Paths dự kiến public_search/site_crawler.py + site config đề xuất/tests/raw HTML/manifest riêng; shared transport/config do SOL/coordinator.
 - Làm: allowlist/robots/conditions/rate/depth/page/body cap, citation metadata/JSON-LD extraction/parser version, URL normalization, atomic checkpoint/resume hash.
 - Nghiệm thu: selector drift/missing required FAIL; robots/redirect/private IP/oversized body FAIL; correct counters/duplicates/resume/provenance; live một site xác minh và negative subprocess exit1. Không bypass hoặc gọi là quét toàn web.

@@ -897,6 +897,8 @@ def _read_and_validate_jsonl(path: Path, expected_annotator: str | None, expecte
             raise ValueError(f"Line {lineno} in {path} has null label ({row['query_id']}, {row['doc_id']})")
         if row["label"] != "unjudged" and (type(row["label"]) is not int or row["label"] not in (0, 1, 2)):
             raise ValueError(f"Line {lineno} in {path} has invalid label {row['label']!r}")
+        if row["label"] == "unjudged" and (not isinstance(row.get("note"), str) or not row["note"].strip()):
+            raise ValueError(f"Line {lineno} in {path}: unjudged requires a note")
         if expected_annotator is not None and row["annotator"] != expected_annotator:
             raise ValueError(
                 f"Line {lineno} in {path}: expected annotator={expected_annotator!r}, got {row['annotator']!r}"
@@ -924,6 +926,8 @@ def merge_labels(
     file_b: Path,
     output_path: Path,
     adjudicated_file: Path | None = None,
+    pool_path: Path | None = None,
+    split: str | None = None,
 ) -> dict[str, Any]:
     recs_a = _read_and_validate_jsonl(file_a, "A", "independent")
     recs_b = _read_and_validate_jsonl(file_b, "B", "independent")
@@ -932,9 +936,33 @@ def merge_labels(
         only_b = sorted(set(recs_b.keys()) - set(recs_a.keys()))[:3]
         raise ValueError(f"Pair mismatch between A and B: only_in_A={only_a}, only_in_B={only_b}")
 
+    if (pool_path is None) != (split is None):
+        raise ValueError("--pool and --split must be supplied together")
+    if pool_path is not None:
+        pools = json.loads(pool_path.read_text(encoding="utf-8"))["pools"]
+        expected = set()
+        for pool in pools:
+            if pool["split"] != split:
+                continue
+            if not pool["candidates"]:
+                raise ValueError(f"Empty candidate list for {pool['query_id']}")
+            for candidate in pool["candidates"]:
+                pair = (pool["query_id"], candidate["doc_id"])
+                if pair in expected:
+                    raise ValueError(f"Duplicate pair in pool: {pair}")
+                expected.add(pair)
+        if not expected:
+            raise ValueError(f"No pairs in pool for split={split}")
+        missing = expected - recs_a.keys()
+        extra = recs_a.keys() - expected
+        if missing or extra:
+            raise ValueError(f"Labels differ from {split} pool: {len(missing)} missing, {len(extra)} extra")
+
     adj_recs: dict[tuple[str, str], dict[str, Any]] = {}
     if adjudicated_file is not None:
         adj_recs = _read_and_validate_jsonl(adjudicated_file, None, "adjudicated")
+        if adj_recs.keys() - recs_a.keys():
+            raise ValueError("Adjudicated pair outside independent labels")
 
     out_lines: list[str] = []
     disagreements = 0
@@ -1010,6 +1038,8 @@ def main(argv: list[str] | None = None) -> int:
     p_merge.add_argument("--file-a", required=True)
     p_merge.add_argument("--file-b", required=True)
     p_merge.add_argument("--adjudicated", default=None)
+    p_merge.add_argument("--pool", type=Path, help="Verify coverage against the selected pool and split")
+    p_merge.add_argument("--split", choices=("dev", "test"))
     p_merge.add_argument("--output", required=True)
 
     p_dis = sub.add_parser("export-disagreements", help="Export disagreeing pairs for adjudication")
@@ -1036,7 +1066,7 @@ def main(argv: list[str] | None = None) -> int:
                 else None
             )
             fout = Path(args.output) if Path(args.output).is_absolute() else ROOT / args.output
-            res = merge_labels(fa, fb, fout, fadj)
+            res = merge_labels(fa, fb, fout, fadj, ROOT / args.pool if args.pool else None, args.split)
             print(json.dumps(res, indent=2))
             return 0
         if args.cmd == "export-disagreements":

@@ -1,6 +1,6 @@
 # Giai đoạn B — Crossref và quét HTML JOSS
 
-Trạng thái: EXT-09 DONE (98 tests PASS, Muse review độc lập PASS); EXT-10 đang sửa R3, chưa nghiệm thu live. [Demo CLI](PHASE_B_DEMO.md).
+Trạng thái: EXT-09 DONE (98 tests PASS, Muse review độc lập PASS); EXT-10 pilot R4 PASS, regression 322 PASS, [review độc lập R4 đạt PASS](../../management/public_search/reviews/SOL/EXT10-107-R4.md). [Demo CLI](PHASE_B_DEMO.md).
 
 ## Phạm vi
 
@@ -19,4 +19,4 @@ Trạng thái: EXT-09 DONE (98 tests PASS, Muse review độc lập PASS); EXT-1
 
 Unit tests dùng dữ liệu tổng hợp trong thư mục tạm; live pilot có raw/manifest riêng. Cần kiểm thiếu file/config/raw, payload dị dạng, rò rỉ labels/splits, CLI exit 1, quota/robots/redirect/private IP/body cap, counter/dedup/resume integrity. Reviewer đọc snapshot có hash sau khi tác giả dừng sửa.
 
-Lệnh sử dụng và kết quả thực tế sẽ được ghi sau khi implementation và pilot hoàn tất. SG-030/SG-033 vẫn cần review và nhãn thật từ hai thành viên; giai đoạn B không xác nhận thay các gate này.
+Lệnh chạy và kết quả pilot có trong [hướng dẫn demo](PHASE_B_DEMO.md). SG-030/SG-033 vẫn cần review và nhãn thật từ hai thành viên; giai đoạn B không xác nhận thay các gate này.

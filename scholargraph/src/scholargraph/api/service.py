@@ -162,6 +162,7 @@ class SearchService:
     def search_filter(self, query: str, method: str, top_k: int,
                       title_must_contain: str | None = None) -> dict[str, Any]:
         """Search with an optional title substring filter (real filtering)."""
+        self._require_top_k(top_k)
         res = self.search(query, method, 100 if title_must_contain else top_k)
         if title_must_contain:
             needle = title_must_contain.casefold()

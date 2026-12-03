@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import Any, Literal
 
@@ -16,7 +17,7 @@ from scholargraph.api.graph_service import (
     GraphServiceError,
     read_manifest_snapshot,
 )
-from scholargraph.api.service import SearchService, ServiceError
+from scholargraph.api.service import SNAPSHOT_ID, SearchService, ServiceError
 from scholargraph.api.public_routes import router as public_router
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
@@ -50,9 +51,16 @@ def health() -> dict[str, Any]:
 
 @app.get("/", include_in_schema=False)
 def index(request: Request) -> Any:
-    svc = get_service()
+    manifest_path = PROJECT_ROOT / "data" / "manifests" / "beir_scifact.json"
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        count = manifest["counts"]["corpus"]
+        if manifest["dataset_id"] != "scifact" or type(count) is not int or count < 1:
+            raise ValueError("Invalid SciFact snapshot metadata")
+    except (OSError, KeyError, TypeError, ValueError) as exc:
+        raise HTTPException(status_code=500, detail=f"Snapshot manifest unavailable: {exc}") from exc
     return templates.TemplateResponse(request, "search.html", {
-        "snapshot": "beir-scifact-frozen", "docs": svc.doc_count})
+        "snapshot": SNAPSHOT_ID, "docs": count})
 
 
 @app.get("/public/ui", response_class=HTMLResponse, include_in_schema=False)

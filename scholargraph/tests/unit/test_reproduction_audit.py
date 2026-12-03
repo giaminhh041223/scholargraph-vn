@@ -71,6 +71,7 @@ def test_compare_reproduction_within_tolerance_passes(tmp_path: Path) -> None:
             str(COMPARE_SCRIPT),
             "--reproducer",
             "member_B_human",
+            "--require-both-tracks",
             "--candidate",
             str(cand_path),
             "--evidence-index",
@@ -107,6 +108,19 @@ def test_compare_reproduction_rejects_agent_reproducer_exit_1(tmp_path: Path) ->
             check=False,
         )
         assert res.returncode == 1
+
+
+def test_final_reproduction_rejects_one_track(tmp_path: Path) -> None:
+    for key in ("track_A", "track_B"):
+        candidate = tmp_path / "single.json"
+        candidate.write_text(json.dumps({key: {"fixture": {}}}), encoding="utf-8")
+        result = subprocess.run(
+            [sys.executable, str(COMPARE_SCRIPT), "--require-both-tracks",
+             "--candidate", str(candidate), "--reproducer", "fixture_member"],
+            text=True, capture_output=True,
+        )
+        assert result.returncode == 1
+        assert "requires a text baseline and a graph run" in result.stderr
 
 
 def test_compare_reproduction_rejects_drift_and_out_of_bounds_exit_1(tmp_path: Path) -> None:

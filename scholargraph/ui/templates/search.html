@@ -9,25 +9,36 @@
 <body>
 <header>
   <h1>ScholarGraph VN</h1>
-  <p class="sub">Tìm kiếm bài báo khoa học (snapshot: {{ snapshot }}, {{ docs }} tài liệu)</p>
-  <nav class="nav-public" style="margin-top: 0.5rem;">
-    <a href="/public/ui" id="link-public-search">Chuyển sang Tìm kiếm công khai (OpenAlex &amp; arXiv) &rarr;</a>
+  <p class="sub">{{ docs }} tài liệu · Snapshot {{ snapshot }}</p>
+  <nav aria-label="Khám phá">
+    <a href="/public/ui" id="link-public-search">Tìm kiếm công khai &rarr;</a>
+    <a href="/graph">Đồ thị trích dẫn &rarr;</a>
   </nav>
 </header>
 <main>
-  <form id="search-form">
-    <input id="q" name="q" type="text" placeholder="Nhập truy vấn tiếng Anh…" required minlength="1">
+  <h2>Tìm bài báo</h2>
+  <form id="search-form" role="search">
+    <label class="wide">Truy vấn tiếng Anh
+      <input id="q" name="q" type="search" placeholder="Ví dụ: diabetes treatment" required minlength="1">
+    </label>
+    <label>Phương pháp
     <select id="method" name="method">
       <option value="bm25">BM25</option>
       <option value="dense">Dense (bge-base)</option>
       <option value="hybrid">Hybrid RRF</option>
-    </select>
-    <input id="top_k" name="top_k" type="number" value="10" min="1" max="100">
+    </select></label>
+    <label>Số kết quả
+      <input id="top_k" name="top_k" type="number" value="10" min="1" max="100" required>
+    </label>
+    <label class="wide">Tiêu đề chứa (tùy chọn)
+      <input id="title-filter" name="title_must_contain" type="text" aria-describedby="filter-scope">
+      <small id="filter-scope">Lọc trong 100 bài đứng đầu theo phương pháp đã chọn.</small>
+    </label>
     <button type="submit">Tìm kiếm</button>
   </form>
   <p id="status" role="status"></p>
-  <section id="results"></section>
-  <section id="detail" hidden>
+  <section id="results" aria-label="Kết quả tìm kiếm"></section>
+  <section id="detail" tabindex="-1" hidden>
     <h2>Chi tiết</h2>
     <div id="detail-body"></div>
     <h3>Tài liệu liên quan</h3>
@@ -35,8 +46,7 @@
   </section>
 </main>
 <footer>
-  <p>Giải thích: mỗi kết quả ghi phương pháp truy xuất. Metadata thiếu (năm/DOI) hiển thị “không có”, không bịa.
-  Lọc tiêu đề áp dụng trong pool top-100 (xem API).</p>
+  <p>Năm xuất bản và DOI hiển thị “không có” khi dữ liệu nguồn thiếu thông tin.</p>
 </footer>
 <script src="/static/app.js"></script>
 </body>

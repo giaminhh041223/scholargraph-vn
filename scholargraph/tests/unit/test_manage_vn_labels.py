@@ -200,3 +200,35 @@ def test_build_kit_rejects_mixed_namespaces_exit_1(tmp_path: Path) -> None:
     assert res.returncode == 1
     assert "namespaces" in res.stderr
     assert not kit_dir.exists() and not (tmp_path / "mixed.zip").exists()
+
+
+def test_merge_against_locked_split(tmp_path: Path) -> None:
+    pool, _ = _make_pool_and_works(tmp_path)
+    out = tmp_path / "merged.jsonl"
+    fa, fb = tmp_path / "a.jsonl", tmp_path / "b.jsonl"
+    args = ["merge", "--pool", str(pool), "--split", "dev", "--file-a", str(fa),
+            "--file-b", str(fb), "--output", str(out)]
+
+    def write_pair(qid, label, note=None):
+        for who, path in [("A", fa), ("B", fb)]:
+            row = dict(query_id=qid, doc_id="openalex:W1", annotator=who,
+                       round="independent", label=label, note=note)
+            path.write_text(json.dumps(row), encoding="utf-8")
+
+    assert _run_cli(args).returncode == 1  # missing inputs
+    for qid, grade in [("vn:test:001", 1), ("vn2:dev:001", 1),
+                       ("vn:dev:001", 3), ("vn:dev:001", "unjudged")]:
+        write_pair(qid, grade)
+        res = _run_cli(args)
+        assert res.returncode == 1 and "FAIL" in res.stderr
+        assert not out.exists()
+
+    write_pair("vn:dev:001", "unjudged", "Title alone is inconclusive")
+    assert _run_cli(args).returncode == 0
+    before = out.read_bytes()
+    doc = json.loads(pool.read_text(encoding="utf-8"))
+    doc["pools"][0]["candidates"].append({"doc_id": "openalex:W3"})
+    pool.write_text(json.dumps(doc), encoding="utf-8")
+    result = _run_cli(args)
+    assert result.returncode == 1 and "1 missing" in result.stderr
+    assert out.read_bytes() == before

@@ -1,7 +1,6 @@
 # Danh mục Kiểm tra Gói Nộp Cuối — `SUBMISSION_CHECKLIST` (SG-045)
 
-> **Trạng thái gói nộp:** Toàn bộ công cụ, mã nguồn, 746 kiểm thử tự động, chỉ mục bằng chứng ([evidence_index.json](../artifacts/reports/evidence_index.json)), biểu đồ SVG (`reports/figures/*.svg`), và bản thảo báo cáo/slides/Q&A phía Agent (`G0`–`G4`) **đã hoàn tất 100%**.
-> Tuy nhiên, theo đúng quy tắc chống gian lận học thuật (`SG-045`: *"Không DONE nếu thiếu core evidence"*), bảng trạng thái dự án giữ nguyên `DONE = 42` và **chờ hai thành viên con người hoàn tất 3 cổng bắt buộc (`H-1`, `H-2`, `H-3`)** dưới đây trước khi đóng `SG-030`, `SG-033`, `SG-034`, `SG-042`, `SG-043`, `SG-044`, `SG-045`.
+> Đã có [chỉ mục bằng chứng](../artifacts/reports/evidence_index.json), biểu đồ và bản thảo báo cáo, slides, Q&A. Bảy hạng mục còn mở gồm SG-030, SG-033, SG-034 và SG-042 đến SG-045. Tiến độ nhận nhãn dev và việc cần hai thành viên xác nhận được cập nhật trong [bàn giao](../management/HANDOFF.md).
 
 ---
 
@@ -27,7 +26,7 @@
 
 ### Bước 1 — Cổng `H-1` (`SG-030` — Đọc 24 Error Packets)
 1. Cả hai thành viên cùng đọc 24 ca lỗi trong `artifacts/reports/error_packets.json` và ghi nhận thảo luận chung vào [ERROR_ANALYSIS.md](ERROR_ANALYSIS.md).
-2. Chuyển trạng thái `SG-030` từ `REVIEW` $\to$ `DONE` trong `management/tasks.json`.
+2. Người phụ trách duyệt nhận xét chung. Ghi bằng chứng và chuyển SG-030 sang DONE trong `management/tasks.json`.
 
 ### Bước 2 — Cổng `H-2` & `SG-034` (`SG-033` $\to$ `SG-034` — Gán nhãn Tiếng Việt & Đóng băng VN)
 > Bộ query hiện hành là **v2** (`vn2:`, [ADR-023](../management/DECISIONS.md)). Nhãn v1 không dùng cho đánh giá. Mặc định của các script vẫn trỏ v1, nên luôn truyền đường dẫn v2 như dưới đây.
@@ -35,31 +34,32 @@
 1. **Gán nhãn Dev trước (`227` cặp):** Hai thành viên mở `label_tool.html` trong `artifacts/vn_labeling_kit_SG033_v2.zip` (xem `HUONG_DAN_GAN_NHAN.md`) và chấm độc lập 10 truy vấn `dev` (nên làm 5 query pilot `vn2:dev:001`–`005` trước). Kết quả xuất ra là `vn2_labels_A_dev.jsonl` / `vn2_labels_B_dev.jsonl`.
 2. **Gộp và đo độ đồng thuận trước thảo luận:**
    ```powershell
-   .\.venv\Scripts\python.exe scripts\manage_vn_labels.py merge --file-a vn2_labels_A_dev.jsonl --file-b vn2_labels_B_dev.jsonl --output data/annotations/v2/vn_labels_dev.jsonl
+   .\.venv\Scripts\python.exe scripts\manage_vn_labels.py merge --pool data/annotations/v2/vn_pool.json --split dev --file-a vn2_labels_A_dev.jsonl --file-b vn2_labels_B_dev.jsonl --output data/annotations/v2/vn_labels_dev.jsonl
    .\.venv\Scripts\python.exe scripts\score_vn_agreement.py --labels data/annotations/v2/vn_labels_dev.jsonl
    ```
 3. **Phân xử bất đồng trên Dev (`round = "adjudicated"`) và chạy khóa cấu hình Dev (`SG-034`):**
+   Nếu có bất đồng, dùng `manage_vn_labels.py export-disagreements` xuất mẫu, hai người điền phán quyết, rồi chạy lại lệnh merge ở bước 2 với `--adjudicated <tệp_phân_xử>` trước khi freeze.
    ```powershell
-   .\.venv\Scripts\python.exe scriptsun_vn_eval.py --phase freeze-dev --pool data/annotations/v2/vn_pool.json --labels data/annotations/v2/vn_labels_dev.jsonl
+   .\.venv\Scripts\python.exe scripts/run_vn_eval.py --phase freeze-dev --pool data/annotations/v2/vn_pool.json --labels data/annotations/v2/vn_labels_dev.jsonl
    ```
    Kiểm tra `configs/frozen_vn.json`, đặt `"human_approved": true` sau khi duyệt.
-4. **Gán nhãn Test (`452` cặp) và chấm điểm Test một lần (`SG-034`):** Gộp `vn2_labels_{A,B}_test.jsonl` và phân xử như bước 2–3, sau đó chạy `eval-test` với **cùng** `--pool`. Nếu pool khác với pool đã ghim lúc freeze, lệnh sẽ exit 1.
+4. **Gán nhãn Test (`452` cặp) và chấm điểm Test một lần (`SG-034`):** Gộp `vn2_labels_{A,B}_test.jsonl` với `--split test` và cùng pool v2, lưu agreement riêng bằng `--output-dir artifacts/reports/vn_test_agreement` và phân xử như bước 2–3, sau đó chạy `eval-test` với **cùng** `--pool`. Nếu pool khác với pool đã ghim lúc freeze, lệnh sẽ exit 1.
    ```powershell
-   .\.venv\Scripts\python.exe scriptsun_vn_eval.py --phase eval-test --pool data/annotations/v2/vn_pool.json --labels data/annotations/v2/vn_labels_test.jsonl
-   .\.venv\Scripts\python.exe scriptsuild_evidence_index.py
+   .\.venv\Scripts\python.exe scripts/run_vn_eval.py --phase eval-test --pool data/annotations/v2/vn_pool.json --labels data/annotations/v2/vn_labels_test.jsonl
+   .\.venv\Scripts\python.exe scripts/build_evidence_index.py
    ```
    Cập nhật bảng Track C trong [final_report.md](../reports/final_report.md) và [CLAIMS_CHECKLIST.md](CLAIMS_CHECKLIST.md), sau đó đóng `SG-033` và `SG-034` sang `DONE`.
 
 ### Bước 3 — Cổng `H-3` (`SG-042`, `SG-043`, `SG-044`, `SG-045`)
 1. **Tái lập chéo bởi thành viên thứ hai (`SG-042`):** Thành viên thứ hai chạy lại baseline văn bản và nhánh đồ thị, xuất JSON kết quả và chạy:
    ```powershell
-   .\.venv\Scripts\python.exe scripts\compare_reproduction.py --reproducer <ten_thanh_vien_2> --candidate <duong_dan_json> --output-dir artifacts/reports
+   .\.venv\Scripts\python.exe scripts\compare_reproduction.py --require-both-tracks --reproducer <ten_thanh_vien_2> --candidate <duong_dan_json> --output-dir artifacts/reports
    ```
 2. **Duyệt sở hữu báo cáo (`SG-043`) & Diễn tập 2 lần đổi vai (`SG-044`):**
    - Kiểm tra lại `.\.venv\Scripts\python.exe scripts\verify_claims.py`.
    - Ghi thời lượng 2 lần diễn tập vào [rehearsal_notes.md](../artifacts/reports/rehearsal_notes.md).
 3. **Chốt gói nộp cuối (`SG-045`):**
    ```powershell
-   .\.venv\Scripts\python.exe scripts\verify_release.py --write-manifest
+   .\.venv\Scripts\python.exe scripts\verify_release.py --write-manifest docs/RELEASE_MANIFEST.md
    powershell -ExecutionPolicy Bypass -File scripts\check_project.ps1
    ```

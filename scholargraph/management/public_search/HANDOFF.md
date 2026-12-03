@@ -1,3 +1,7 @@
+## Nghiệm thu EXT-10 ngày 03/12/2026
+
+Đã đối chiếu [review R4](reviews/SOL/EXT10-107-R4.md), pilot R4 và regression. EXT-09 và EXT-10 đã hoàn tất. Pilot R3 lỗi được lưu trong lịch sử.
+
 # Checkpoint live R3 — crawler sửa R4
 
 CrossrefDONE. JOSSR3codee627fc5/root309PASS46.87s, nhưng liveFAIL do aria-label bị coi là researchlabel; raw/report giữ tại [liveR3](../../artifacts/reports/public_search/phase_b/joss-live-r3-107.json). SOL /root/crossref_phase_b_107 đãnhậnnarrowR4fix, regression đãdừng trướcedit. Next: nhậnR4→pin→pilotmới (không overwriteR3)→reviewđộc lập→gate/docs. Userxácnhận hai ngườilabelchưaxong/chờ; coregatesgiữnguyên.

@@ -15,7 +15,7 @@ Kết quả thực nghiệm niêm phong chỉ ra cả **kết quả dương** l�
 2. **Kết quả âm 1 — Hybrid RRF ($k=60$) thấp hơn Dense đơn lẻ (`CLM-003`):** Hợp nhất thứ hạng trọng số bằng nhau giữa BM25 và Dense đạt `nDCG@10 = 0.7204` trên SciFact ($\Delta = -0.0200$ so với Dense, 95% CI `[-0.0469, +0.0066]`) và `0.1976` trên SCIDOCS ($\Delta = -0.0197$, 95% CI `[-0.0273, -0.0122]`). Khi nhánh từ vựng yếu hơn đáng kể so với nhánh ngữ nghĩa, việc ép trọng số bằng nhau trong RRF kéo các tài liệu nhiễu khớp từ khóa lên top-10.
 3. **Kết quả âm 2 — Seeded PPR không vượt Global PageRank trên tập ứng viên `C100` (`CLM-004`):** Trên OpenAlex `test200`, nhánh cấu hình đóng băng `ppr_age_best_g0.3_l0.0` ($\gamma=0.3, \lambda=0.0$) đạt `nDCG@10 = 0.1004` so với đối chứng `global_pagerank_control` `0.1082` ($\Delta = -0.0078$, 95% CI `[-0.0198, +0.0021]` chứa 0; cả hai có cùng `Recall@100 = 0.2325`).
 4. **Kết quả âm 3 — Điều chỉnh tuổi bài báo ($\lambda > 0$) làm suy giảm đơn điệu độ liên quan (`CLM-005`):** Khi tăng $\lambda$ qua $\{0.0, 0.01, 0.03, 0.1\}$ tại $\gamma=0.3$, `nDCG@10` của PPR giảm từ `0.1004` xuống `0.0977`, `0.0883` và `0.0673`; hệ số suy giảm theo tuổi hạ điểm các bài cũ hơn bài truy vấn.
-5. **Track C (Truy vấn tiếng Việt xuyên ngữ — `CLM-008`):** Đã hoàn tất 30 truy vấn (10 dev / 20 test), bộ nhớ đệm dịch máy (`Helsinki-NLP/opus-mt-vi-en`) và pool mù của bộ truy vấn v2 gồm 679 cặp (`SG-033`, `ADR-023`; bộ v1 662 cặp đã ngừng dùng để đánh giá), hiện ở trạng thái **chưa đo — chờ nhãn người SG-033**.
+5. **Track C (Truy vấn tiếng Việt xuyên ngữ — `CLM-008`):** Đã hoàn tất 30 truy vấn (10 dev / 20 test), bộ nhớ đệm dịch máy (`Helsinki-NLP/opus-mt-vi-en`) và pool mù của bộ truy vấn v2 gồm 679 cặp (`SG-033`, `ADR-023`; bộ v1 662 cặp đã ngừng dùng để đánh giá), hiện ở trạng thái **chưa đo — chờ hoàn thiện và phân xử nhãn dev SG-033**.
 
 ---
 
@@ -95,7 +95,7 @@ trong đó:
 - **Khẳng định `CLM-004` (Kết quả âm 2 — PPR không vượt Global PageRank):** Trên 200 bài báo kiểm tra năm $\ge 2025$, nhánh chính `ppr_age_best_g0.3_l0.0` đạt `nDCG@10 = 0.1004`, thấp hơn nhẹ so với đối chứng `global_pagerank_control` (`0.1082`), với $\Delta = -0.0078$ và khoảng tin cậy paired bootstrap 95% `[-0.0198, +0.0021]` **chứa 0**. Cả hai nhánh đều bị giới hạn bởi trần ứng viên `C100` (`Recall@100 = 0.2325`). Trên đồ thị trích dẫn thưa, các hạt giống văn bản top-k chứa nhiễu khiến bước lan truyền PPR cục bộ phân tán xác suất sang các nút lân cận không liên quan, trong khi Global PageRank ổn định hơn nhờ phản ánh uy tín trích dẫn toàn cục của các bài báo nền tảng.
 
 ### 4.3. Track C — Truy vấn Tiếng Việt Xuyên ngữ (`CLM-008`)
-- **Trạng thái hiện tại:** **Chưa đo — chờ nhãn người SG-033**.
+- **Trạng thái hiện tại:** **Chưa đo — đã nhận 227 cặp dev từ mỗi người chấm; sáu nhãn unjudged của A còn thiếu ghi chú trước bước phân xử**.
 - Bộ truy vấn v1 (pool 662 cặp: 219 dev / 443 test) đã ngừng dùng để đánh giá: nhãn dev v1 của hai người cho thấy 6/10 truy vấn dev không có cặp nào được chấm từ 1 trở lên, vì truy vấn v1 thuộc y sinh/trắc lượng còn corpus thuộc IR/web mining (`ADR-023`). Nhãn v1 thô được lưu nguyên tại `data/annotations/v1_dev_labels_raw/`.
 - Bộ v2 đã hoàn tất 30 truy vấn tiếng Việt được phê duyệt (`data/annotations/v2/vn_query_manifest.json`), bộ nhớ đệm dịch máy `Helsinki-NLP/opus-mt-vi-en` (`data/processed/vn/translations_cache_v2.json`), và pool mù 679 cặp truy vấn–tài liệu (`227` cặp dev / `452` cặp test trong `data/annotations/v2/vn_pool.json`), thang nhãn 0–2. Nhãn người v2 chưa có.
 - Một thử nghiệm thăm dò dùng hai tác tử AI chấm độc lập 227 cặp dev v2 cho 196/205 cặp có nhãn số trùng nhau (kappa trọng số tuyến tính `0.931`, 22 cặp không chấm được vì thiếu abstract). Đây không phải nhãn người, chưa được so với nhãn người và không dùng để tune, freeze hay chấm test. Công cụ khóa cấu hình trên dev và chấm điểm tập test một lần đã sẵn sàng tại `scripts/run_vn_eval.py`. Tuân thủ nghiêm ngặt quy tắc chống bịa đặt dữ liệu, báo cáo giữ trống bảng kết quả Track C cho đến khi hai thành viên hoàn tất gán nhãn độc lập (`SG-033`) và duyệt freeze (`SG-034`).
@@ -167,7 +167,7 @@ Hệ thống phục vụ gồm API FastAPI (`src/scholargraph/api/`) và giao di
 1. **Giới hạn của RRF không trọng số:** Việc cố định trọng số ngang nhau giữa BM25 và Dense làm giảm `nDCG@10` khi khoảng cách chất lượng giữa hai bộ truy hồi quá lớn.
 2. **Trần độ phủ `C100` và độ thưa đồ thị trên Track B:** Tái xếp hạng chỉ tác động trên 100 ứng viên đầu (`Recall@100 = 0.2325`) và phần lớn bài đích trong lát cắt thời gian mới có bậc trích dẫn thấp.
 3. **Độ trễ CPU cục bộ:** BM25 thuần Python trên kho $>25.000$ bài và phép lặp vô hướng PPR trên đồ thị chưa đạt ngưỡng thời gian thực $<500\text{ms}$ ở phân vị P95.
-4. **Cỡ mẫu Pilot Tiếng Việt (Track C):** Tập truy vấn tiếng Việt v2 gồm 30 câu hỏi (10 dev / 20 test), do AI soạn nháp và chủ dự án duyệt, chỉ đóng vai trò kiểm chứng quy trình xuyên ngữ nội bộ và đang chờ nhãn con người (`SG-033`), không đại diện cho chuẩn đánh giá quy mô lớn.
+4. **Cỡ mẫu Pilot Tiếng Việt (Track C):** Tập truy vấn tiếng Việt v2 gồm 30 câu hỏi (10 dev / 20 test), do AI soạn nháp và chủ dự án duyệt, chỉ đóng vai trò kiểm chứng quy trình xuyên ngữ nội bộ và đang chờ hoàn thiện ghi chú và phân xử nhãn dev (`SG-033`), không đại diện cho chuẩn đánh giá quy mô lớn.
 
 ---
 

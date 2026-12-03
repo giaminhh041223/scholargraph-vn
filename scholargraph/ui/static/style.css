@@ -1,10 +1,37 @@
-body { font-family: system-ui, sans-serif; max-width: 860px; margin: 0 auto; padding: 1rem; }
-header h1 { margin-bottom: 0; }
-.sub { color: #555; margin-top: 0.2rem; }
-form { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1rem 0; }
-input[type=text] { flex: 1 1 320px; padding: 0.5rem; }
-button { padding: 0.5rem 1rem; }
-.card { border: 1px solid #ddd; border-radius: 8px; padding: 0.75rem; margin: 0.5rem 0; }
-.card h3 { margin: 0 0 0.25rem; font-size: 1rem; }
-.meta { color: #555; font-size: 0.85rem; }
-footer { margin-top: 2rem; color: #555; font-size: 0.85rem; }
+:root {
+  font-family: system-ui, sans-serif;
+  color: #17352f;
+  background: #f7f9f6;
+  line-height: 1.55;
+}
+* { box-sizing: border-box; }
+body { max-width: 64rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); }
+header { border-top: 4px solid #1a6452; border-bottom: 1px solid #b8ccc4; padding: 1rem 0; }
+h1, h2 { font-family: Georgia, serif; line-height: 1.15; margin-bottom: .6rem; }
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin-top: .4rem; }
+h2 { font-size: 1.75rem; }
+.sub, .meta, small, footer { color: #496159; }
+.sub { margin: 0 0 .7rem; }
+nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+a { color: #0c604d; text-underline-offset: .2em; }
+main { padding-top: .5rem; }
+form, .card, #detail { background: white; border: 1px solid #c8d6cf; border-radius: .7rem; }
+form { padding: 1rem; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1rem; align-items: start; }
+label { display: grid; gap: .3rem; min-width: 0; font-weight: 600; }
+label small { font-weight: 400; }
+input, select, button { font: inherit; min-height: 2.75rem; border-radius: .35rem; }
+input, select { width: 100%; border: 1px solid #82988e; padding: .4rem .6rem; background: white; color: inherit; }
+button { padding: .4rem 1.2rem; border: 0; background: #165847; color: white; font-weight: 650; cursor: pointer; align-self: start; }
+button:hover { background: #104637; }
+#search-form label:has(#title-filter) { grid-column: span 2; }
+#search-form button { margin-top: 1.85rem; }
+:focus-visible { outline: 3px solid #236cb0; outline-offset: 2px; }
+.card, #detail { padding: 1rem 1.25rem; margin: .6rem 0; overflow-wrap: anywhere; }
+.card h3, .card p { margin: .2rem 0; }
+.meta, footer { font-size: .9rem; }
+footer { border-top: 1px solid #c8d6cf; margin-top: 2rem; }
+@media (max-width: 42rem) {
+  form { grid-template-columns: 1fr 1fr; }
+  form .wide, #search-form button { grid-column: 1 / -1; }
+  #search-form button { margin: 0; }
+}

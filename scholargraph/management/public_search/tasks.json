@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "scope": "public_search_extension",
-  "updated_at": "2026-10-02T00:06:36.062427+07:00",
+  "updated_at": "2026-12-03T15:36:13+07:00",
   "branch": "codex/public-search-phase-b",
   "mode": "phase_b_authorized",
   "coordinator": "current_chat_extension_only",
@@ -76,23 +76,7 @@
       "current_dispatch_state": "idle_agent_scope_complete"
     }
   },
-  "active_assignments": [
-    {
-      "task_id": "EXT-10",
-      "owner": "SOL",
-      "agent_id": "/root/crossref_phase_b_107",
-      "model_requested": "gpt-6.1-sol",
-      "effort_requested": "high",
-      "paths": [
-        "src/scholargraph/public_search/site_crawler.py",
-        "scripts/crawl_public.py",
-        "tests/unit/test_public_site_crawler.py",
-        "docs/public_search/JOSS_CRAWLER.md",
-        "management/public_search/packets/SOL/EXT10-R3-107.md"
-      ],
-      "reason": "Gemini file-only R2 delivered; meaningful regression still fails and P1 junction/provenance/resume remain; SOL can execute adversarial tests while fixing"
-    }
-  ],
+  "active_assignments": [],
   "tasks": [
     {
       "id": "EXT-01A",
@@ -875,46 +859,49 @@
     {
       "id": "EXT-10",
       "title": "Crawler HTML một site (giai đoạn B)",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "proposed_owner": "GEMINI",
       "proposed_reviewer": "SOL",
       "dependencies": [
         "EXT-08"
       ],
       "session_id": "/root/crossref_phase_b_107",
-      "evidence": [],
-      "owner": "SOL",
-      "dispatch_state": "running_r4_live_fix",
-      "claimed_paths": [
-        "src/scholargraph/public_search/site_crawler.py",
-        "scripts/crawl_public.py",
-        "tests/unit/test_public_site_crawler.py",
-        "docs/public_search/JOSS_CRAWLER.md",
-        "management/public_search/packets/SOL/EXT10-R3-107.md"
+      "evidence": [
+        "artifacts/reports/public_search/phase_b/phase-b-regression-r4-107.json",
+        "artifacts/reports/public_search/phase_b/joss-live-r4-107.json",
+        "management/public_search/reviews/SOL/EXT10-107-R4.md"
       ],
+      "owner": "SOL",
+      "dispatch_state": "completed",
+      "claimed_paths": [],
       "runtime": {
         "agent_id": "/root/crossref_phase_b_107",
         "model_requested": "gpt-6.1-sol",
         "effort_requested": "high",
         "runtime_model_observed": null
       },
-      "review_verdict": "CHANGES_REQUIRED",
+      "review_verdict": "PASS",
       "review_evidence": [
         "management/public_search/reviews/SOL/EXT10-107-R1.md",
-        "management/public_search/reviews/SOL/EXT10-107-R2.md"
+        "management/public_search/reviews/SOL/EXT10-107-R2.md",
+        "management/public_search/reviews/SOL/EXT10-107-R4.md"
       ],
       "author_fix_exec_session": 85582,
-      "unresolved_findings": [
-        "LIVE-R3-ARIA-LABEL"
-      ],
-      "delivered_head": "e627fc5",
+      "unresolved_findings": [],
+      "delivered_head": "1cee352ba0395ce06870c86ed86bce69f1a2fa56",
       "coordinator_regression": {
-        "passed": 309,
+        "passed": 322,
         "exit_code": 0,
-        "duration_seconds": 46.87,
-        "report": "artifacts/reports/public_search/phase_b/phase-b-regression-107.json"
+        "duration_seconds": 45.47015530000499,
+        "report": "artifacts/reports/public_search/phase_b/phase-b-regression-r4-107.json"
       },
       "live_pilot": {
+        "status": "PASS",
+        "report": "artifacts/reports/public_search/phase_b/joss-live-r4-107.json",
+        "html_pages": 4,
+        "records": 3
+      },
+      "prior_live_pilot": {
         "status": "FAIL",
         "report": "artifacts/reports/public_search/phase_b/joss-live-r3-107.json",
         "reason": "aria-label accessibility attribute misclassified as research label",

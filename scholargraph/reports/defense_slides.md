@@ -89,7 +89,7 @@
   - `30` truy vấn tiếng Việt v2 (10 dev / 20 test), mỗi truy vấn một `intent_family`, 15 miền chủ đề; AI soạn nháp từ thống kê chủ đề của corpus, chủ dự án duyệt nguyên bản (`ADR-023`). Bộ v1 đã ngừng dùng vì lệch chủ đề với corpus.
   - 3 phương pháp tạo pool top-10: `translated_bm25` (dịch bằng `Helsinki-NLP/opus-mt-vi-en`), `multilingual_dense` (`intfloat/multilingual-e5-base`), và `vn_hybrid_rrf`.
   - Pool mù `679` cặp (`227` dev / `452` test) xóa sạch tên phương pháp và điểm số (`data/annotations/v2/vn_pool.json`).
-- **Trạng thái hiện tại (`CLM-008`):** Đang chờ 2 thành viên hoàn tất gán nhãn độc lập (`SG-033`) trước khi chạy `scripts/run_vn_eval.py` để khóa cấu hình trên dev và chấm test 1 lần (`SG-034`).
+- **Trạng thái hiện tại (`CLM-008`):** Đã nhận hai bản dev có đủ 227 cặp. Nhóm cần bổ sung sáu ghi chú và phân xử bất đồng (`SG-033`) trước khi chạy `scripts/run_vn_eval.py` để khóa cấu hình trên dev và chấm test 1 lần (`SG-034`).
 
 ---
 

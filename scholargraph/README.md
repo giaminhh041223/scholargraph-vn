@@ -2,7 +2,24 @@
 
 Hệ thống tìm kiếm bài báo khoa học và gợi ý tài liệu liên quan, kết hợp truy xuất từ khóa, biểu diễn ngữ nghĩa và thông tin trích dẫn.
 
-**Trạng thái:** đã thiết lập hồ sơ kế hoạch và quy trình tiếp nối. Mã nguồn ứng dụng, dataset, index và benchmark chưa được triển khai trong lần thiết lập này.
+Ứng dụng có ba giao diện: tìm trên snapshot cục bộ, tìm bài công khai và khám phá đồ thị trích dẫn. Trang tìm trên snapshot hỗ trợ BM25, dense và hybrid, lọc tiêu đề trong 100 ứng viên đầu, xem tóm tắt và mở bài liên quan.
+
+## Chạy ứng dụng
+
+Chuẩn bị môi trường, snapshot, chỉ mục và trọng số theo [hướng dẫn tái lập](docs/REPRODUCE.md). Từ thư mục `scholargraph`, chạy:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/verify_release.py
+.\.venv\Scripts\python.exe -m uvicorn scholargraph.api.app:app --app-dir src --host 127.0.0.1 --port 8000
+```
+
+Mở `http://127.0.0.1:8000/` để tìm trên snapshot, `/public/ui` để tìm công khai và `/graph` để xem mạng trích dẫn. Tiến độ đánh giá tiếng Việt và điều kiện nộp bài được ghi ở [bàn giao](management/HANDOFF.md).
+
+## Kiểm tra trước phát hành
+
+- **Backend** · Trong PowerShell đặt `$env:PYTHONPATH = 'src'`, chạy `.\.venv\Scripts\python.exe -m pytest tests -q -p no:cacheprovider` trên máy có đủ snapshot và chỉ mục.
+- **Frontend** · Khi API cục bộ đang chạy và Node có gói `playwright` cùng Microsoft Edge, chạy `node scripts/browser_smoke.cjs http://127.0.0.1:8000`. Kịch bản kiểm tra tìm kiếm, lọc, chi tiết, bài liên quan, trạng thái rỗng và điều hướng ở hai kích thước màn hình.
+- **Phát hành** · Chạy `scripts/verify_claims.py` và `scripts/verify_release.py` bằng Python trong venv, sau đó chạy `.\scripts\check_project.ps1`. Đối chiếu mã commit trên GitHub sau khi push.
 
 ## Đọc theo nhu cầu
 

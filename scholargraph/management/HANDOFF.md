@@ -1,3 +1,23 @@
+## Kiểm tra sản phẩm và bàn giao ngày 03/12/2026
+
+NEXT_TASK: SG-033
+
+Đồng đội là người chấm. Bản tra cứu sáu dòng dev của A nằm ở `data/annotations/v2/intake_20261202/REVIEW_A.md` trên máy làm việc. Bổ sung lý do, đo agreement trước phân xử, rồi mới chọn cấu hình dev. Cần ghi nhận thời điểm chấm/xem test. SG-030 đã có bảng tổng hợp 24 ca để hai thành viên đọc và ghi joint note. EXT-10 đã nghiệm thu R4. [Vòng kiểm tra và phát hành](logs/SESSION-20261203-112-CODEX.md).
+
+# Tiếp nhận hai bản xuất v2 ngày 2026-12-02
+
+NEXT_TASK: SG-033
+
+Đã nhận vn2_labels_A_all.jsonl và vn2_labels_B_all.jsonl. Mỗi tệp có đủ 679 khóa duy nhất của pool v2, gồm 227 dev và 452 test. Hai bản dev đã tách trong data/annotations/v2/intake_20261202/. B hợp lệ; A cần điền note cho 6 dòng unjudged (29, 53, 57, 67, 85, 227). Merge dev exit 1, chưa sinh nhãn gộp. Sau khi A bổ sung lý do độc lập, chạy lại merge, đo agreement trước phân xử. Chưa dùng giá trị nhãn test để tính toán; cần xác minh thời điểm chấm test trước khi xác nhận quy trình freeze. [Nhật ký](logs/SESSION-20261202-111-CODEX.md).
+
+# Kiểm tra đầu vào nhãn ngày 2026-12-02
+
+NEXT_TASK: SG-033
+
+Hai tệp dev ở gốc trùng byte với bản v1 đã lưu. Mỗi người có 219 cặp v1, giao với dev v2 bằng 0. Hai tệp có nhãn số v2 trong thư mục thử nghiệm thuộc machine_A và machine_B. Hai mẫu dev trong kit v2 đều có 227 nhãn null.
+
+Bước kế tiếp là nhận hai bản xuất độc lập từ người chấm dev v2, kiểm theo pool, đo agreement rồi phân xử theo [hướng dẫn nhập](../docs/SUBMISSION_CHECKLIST.md). SG-034 chờ dev đã phân xử. SG-030 chờ hai người ghi joint note sau khi đọc 24 ca lỗi và chủ nhiệm duyệt. [Nhật ký đối chiếu](logs/SESSION-20261202-110-CODEX.md).
+
 # Progress report và đối chiếu final_report — 2026-11-23T17:18:53+07:00
 
 Phiên [109](logs/SESSION-20261123-109-CLAUDE.md) (Claude, một chat kiêm coordinator+worker). Không đổi trạng thái task hay human gate nào.

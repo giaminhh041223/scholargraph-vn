@@ -1,8 +1,8 @@
 # Gói bàn giao Public Paper Search
 
-## Giai đoạn B đang nghiệm thu
+## Kết quả nghiệm thu giai đoạn B
 
-Theo yêu cầu tiếp tục của người dùng, EXT-09 đã DONE; EXT-10 đang sửa R3 và kiểm phá hủy. Xem [phạm vi B](PHASE_B.md), [demo CLI](PHASE_B_DEMO.md) và [Crossref đã kiểm](CROSSREF.md). Các ghi nhận `phaseB DEFERRED` trong snapshot106 dưới đây là lịch sử trước khi mở B. Index106 giữ nguyên để đối chiếu snapshot A; không dùng hash của nó cho board/handoff hiện tại đã cập nhật B.
+Theo yêu cầu tiếp tục của người dùng, EXT-09 đã DONE; EXT-10 pilot R4 PASS và regression 322 PASS, [review độc lập R4 đạt PASS](../../management/public_search/reviews/SOL/EXT10-107-R4.md). Xem [phạm vi B](PHASE_B.md), [demo CLI](PHASE_B_DEMO.md) và [Crossref đã kiểm](CROSSREF.md). Các ghi nhận `phaseB DEFERRED` trong snapshot106 dưới đây là lịch sử trước khi mở B. Index106 giữ nguyên để đối chiếu snapshot A; không dùng hash của nó cho board/handoff hiện tại đã cập nhật B.
 
 ## Xác nhận cập nhật106
 

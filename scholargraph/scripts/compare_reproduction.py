@@ -57,6 +57,7 @@ def compare_candidate(
     *,
     reproducer: str,
     tolerance: float = 1e-4,
+    require_both_tracks: bool = False,
 ) -> dict[str, Any]:
     human_id = validate_reproducer(reproducer)
     if not isinstance(tolerance, (int, float)) or not math.isfinite(tolerance) or tolerance <= 0 or tolerance > 0.01:
@@ -79,6 +80,8 @@ def compare_candidate(
         raise ValueError("Candidate track_A and track_B fields must be JSON objects")
     if not cand_a and not cand_b:
         raise ValueError("Candidate reproduction payload has neither track_A nor track_B runs")
+    if require_both_tracks and (not cand_a or not cand_b):
+        raise ValueError("Final SG-042 audit requires a text baseline and a graph run (track_A and track_B)")
 
     rows: list[dict[str, Any]] = []
     drifted: list[str] = []
@@ -166,6 +169,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--candidate", required=True, help="Path to candidate reproduction JSON file")
     ap.add_argument("--evidence-index", default="artifacts/reports/evidence_index.json")
     ap.add_argument("--tolerance", type=float, default=1e-4)
+    ap.add_argument("--require-both-tracks", action="store_true", help="Require both tracks for final SG-042 review")
     ap.add_argument("--output-dir", default=None, help="Optional directory to write reproduction_audit.json/.md")
     args = ap.parse_args(argv)
 
@@ -184,6 +188,7 @@ def main(argv: list[str] | None = None) -> int:
             cand_doc,
             reproducer=args.reproducer,
             tolerance=args.tolerance,
+            require_both_tracks=args.require_both_tracks,
         )
         audit["evidence_index_sha256"] = _sha256(ev_path)
         audit["candidate_sha256"] = _sha256(cand_path)

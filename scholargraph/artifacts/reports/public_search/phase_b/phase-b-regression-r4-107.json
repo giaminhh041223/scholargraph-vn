@@ -1,0 +1,22 @@
+{
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-m",
+    "pytest",
+    "tests/unit/test_public_crossref.py",
+    "tests/unit/test_public_site_crawler.py",
+    "tests/unit/test_public_contracts.py",
+    "tests/integration/test_public_routes.py",
+    "tests/unit/test_public_ui_paging.py",
+    "-q",
+    "--tb=short",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp",
+    ".tmp/b107r4"
+  ],
+  "elapsed_wall_seconds": 45.47015530000499,
+  "exit_code": 0,
+  "code_commit": "1cee352ba0395ce06870c86ed86bce69f1a2fa56",
+  "stdout_sha256": "28bfe5e6d30997933acb71b4173f9042cde98ad209d8810d2913818148732854"
+}

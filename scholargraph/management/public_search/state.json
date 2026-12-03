@@ -1,10 +1,8 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-02T09:43:49.616694+07:00",
-  "stage": "phase_b_joss_live_parser_fix_r4",
-  "active_tasks": [
-    "EXT-10"
-  ],
+  "updated_at": "2026-12-03T15:36:13+07:00",
+  "stage": "phase_b_joss_r4_verified",
+  "active_tasks": [],
   "authorized_tasks": [
     "EXT-01A",
     "EXT-01B",
@@ -24,8 +22,7 @@
     "EXT-10"
   ],
   "next_steps": {
-    "SOL": "Narrow R4 aria-label parser fix + regression; R3codee627fc5/root309PASS but liveFAIL",
-    "COORDINATOR": "Collect R4→pin→newlive cohort→independent review; historical FAIL retained"
+    "COORDINATOR": "Theo dõi SG-030 và SG-033 trong bảng tiến độ core."
   },
   "last_session_log": "management/public_search/logs/SESSION-20261002-107-CODEX.md",
   "worker_execution_observed": true,

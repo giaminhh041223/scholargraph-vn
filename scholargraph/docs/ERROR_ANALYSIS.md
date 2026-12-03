@@ -13,6 +13,16 @@
 - [ ] Member 2 read all 24 packets + noted failure hypotheses
 - [ ] Disagreements discussed; joint note appended below
 
+## Đối chiếu nDCG@10 trong 24 ca đã chọn
+
+| Tập | Hai phương pháp | Số ca | Phương pháp đầu cao hơn | Bằng nhau | Thấp hơn |
+|---|---|---:|---:|---:|---:|
+| scifact | dense / BM25 | 12 | 0 | 4 | 8 |
+| scidocs | dense / BM25 | 6 | 0 | 3 | 3 |
+| trackB | PPR / global | 6 | 3 | 3 | 0 |
+
+Các bộ đếm lấy từ từng mục trong `artifacts/reports/error_packets.json`. Khi đọc ca có chênh lệch, đối chiếu truy vấn, tài liệu và thứ hạng để đề xuất nguyên nhân. Kết quả toàn tập nằm trong báo cáo chính.
+
 ## Packets
 
 ### scifact:beir:scifact:1024

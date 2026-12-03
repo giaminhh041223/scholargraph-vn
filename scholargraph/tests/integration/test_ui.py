@@ -9,12 +9,22 @@ from scholargraph.api.app import app
 client = TestClient(app, raise_server_exceptions=False)
 
 
-def test_index_serves_template() -> None:
+def test_index_serves_template_without_initializing_models(monkeypatch) -> None:
+    def unexpected_model_load():
+        raise AssertionError("Landing page initialized the search service")
+    monkeypatch.setattr("scholargraph.api.app.get_service", unexpected_model_load)
     r = client.get("/")
     assert r.status_code == 200
     assert "ScholarGraph VN" in r.text
     assert "/static/app.js" in r.text
     assert "https://" not in r.text  # offline: no CDN
+
+
+def test_index_reports_missing_snapshot(monkeypatch, tmp_path) -> None:
+    monkeypatch.setattr("scholargraph.api.app.PROJECT_ROOT", tmp_path)
+    response = client.get("/")
+    assert response.status_code == 500
+    assert "Snapshot manifest unavailable" in response.json()["detail"]
 
 
 def test_static_js_no_cdn() -> None:
@@ -45,6 +55,17 @@ def test_no_results_and_unknown_doc() -> None:
     assert r.status_code == 200 and r.json()["results"] == []
     assert client.get("/paper/beir:scifact:0").status_code == 404
     assert client.get("/recommend/beir:scifact:0").status_code == 404
+
+
+def test_title_filter_respects_limit_and_validates_request() -> None:
+    params = {"q": "diabetes", "title_must_contain": "diabet", "top_k": 2}
+    response = client.get("/search", params=params)
+    assert response.status_code == 200
+    rows = response.json()["results"]
+    assert len(rows) == 2
+    assert all("diabet" in row["title"].casefold() for row in rows)
+    for limit in (0, -1, 101):
+        assert client.get("/search", params={**params, "top_k": limit}).status_code == 400
 
 
 def test_static_assets_and_health() -> None:

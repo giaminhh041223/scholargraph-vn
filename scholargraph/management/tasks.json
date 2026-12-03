@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "ScholarGraph VN",
-  "updated_at": "2026-10-08T13:49:39.757091+07:00",
+  "updated_at": "2026-12-03T15:38:10+07:00",
   "tasks": [
     {
       "id": "SG-000",
@@ -1047,7 +1047,8 @@
         "docs/ERROR_ANALYSIS.md",
         "tests/unit/test_statistics.py",
         "management/logs/SESSION-20260921-062.md",
-        "management/reviews/SG-030-REVIEW-20260929.md"
+        "management/reviews/SG-030-REVIEW-20260929.md",
+        "management/logs/SESSION-20261203-112-CODEX.md"
       ],
       "verification": [
         "2026-09-21T20:15:00+07:00: 24 paired bootstrap CIs (B=10000, seed 20260915, 95% percentile, theo protocol; khong p-value): dense>bm25 ca 2 corpus (CI loai 0); hybrid-vs-dense SciFact CI chua 0 (khong ket luan); SCIDOCS hybrid<dense; ppr-vs-global chua 0.",
@@ -1147,7 +1148,7 @@
       "status": "IN_PROGRESS",
       "role": "H",
       "owner": "coordinator/worker-single-chat (tooling only; labels by 2 members)",
-      "session_id": "SESSION-20261005-075",
+      "session_id": "SESSION-20261202-111-CODEX",
       "estimate_human_hours": 16,
       "dependencies": [
         "SG-025",
@@ -1177,7 +1178,10 @@
         "management/logs/SESSION-20261008-108-CODEX.md",
         "artifacts/reports/vn_machine_dev_v2_20261008/manifest.json",
         "artifacts/reports/vn_machine_dev_v2_20261008/REPORT.md",
-        "artifacts/reports/vn_machine_dev_v2_20261008/agreement.json"
+        "artifacts/reports/vn_machine_dev_v2_20261008/agreement.json",
+        "management/logs/SESSION-20261202-110-CODEX.md",
+        "management/logs/SESSION-20261202-111-CODEX.md",
+        "management/logs/SESSION-20261203-112-CODEX.md"
       ],
       "verification": [
         "2026-09-21T22:00:00+07:00: Pool mu 30 query (10 dev/20 test), 662 cap duy nhat (<=900, khong can cat giam): top-10 x 3 methods (translated_bm25, multilingual_dense_e5, vn_hybrid_rrf) tren OpenAlex 18.250 works, dedup, shuffle seed 20260915, khong method/score trong dong pool.",
@@ -1190,7 +1194,9 @@
         "2026-10-06: run_vn_eval.py eval-test exit 1 khi --pool khác pins.vn_pool_sha256 (chống trộn pool v1/v2); test_vn_eval.py 5/5 PASS. docs/SUBMISSION_CHECKLIST.md Bước 2 trỏ lệnh v2.",
         "PENDING HUMAN WORK (v2): A/B chấm độc lập 227 cặp dev (nên làm 5 query pilot dev:001–005 trước) → merge → score_vn_agreement (kappa trước phân xử) → phân xử → SG-034 freeze-dev → chấm 452 cặp test. Agent không bao giờ bịa nhãn.",
         "2026-10-08T13:45:27.926917+07:00: Người dùng yêu cầu hai subagent thử chấm dev v2. Experiment riêng machine_A/machine_B, 227 cặp mỗi agent, context mới cùng requested SOL/high; không thay nhãn người/không đóng human gate. Đang chấm; so với human v2 chưa đo.",
-        "2026-10-08T13:49:39.757091+07:00: Thử nghiệm máy độc lập hoàn tất 227 cặp/agent, A 80/106/19/22 và B 74/113/18/22 theo 0/1/2/unjudged; 196/205 nhãn số trùng (95.6098%), weighted kappa0.9307198378, 9 bất đồng;22 cùng unjudged. Schema/coverage/hash+19 CLI probes (18negative exit1) PASS;7protected hashes giữ nguyên. Không so human vì v1 khác v2; không đóng SG-033 hoặc dùng cho SG-034."
+        "2026-10-08T13:49:39.757091+07:00: Thử nghiệm máy độc lập hoàn tất 227 cặp/agent, A 80/106/19/22 và B 74/113/18/22 theo 0/1/2/unjudged; 196/205 nhãn số trùng (95.6098%), weighted kappa0.9307198378, 9 bất đồng;22 cùng unjudged. Schema/coverage/hash+19 CLI probes (18negative exit1) PASS;7protected hashes giữ nguyên. Không so human vì v1 khác v2; không đóng SG-033 hoặc dùng cho SG-034.",
+        "2026-12-02: Hai tệp A/B ở gốc trùng SHA-256 bản thô v1; mỗi tệp khớp 219/219 cặp v1 và 0/227 cặp dev v2. CLI merge có --pool/--split kiểm tra độ phủ; 23 kiểm thử liên quan PASS. Chờ hai tệp do người chấm dev v2.",
+        "2026-12-02T17:58:33+07:00 Đã nhận vn2_labels_A_all.jsonl và vn2_labels_B_all.jsonl. Mỗi tệp có đủ 679 khóa duy nhất của pool v2, gồm 227 dev và 452 test. Hai bản dev đã tách trong data/annotations/v2/intake_20261202/. B hợp lệ; A cần điền note cho 6 dòng unjudged (29, 53, 57, 67, 85, 227). Merge dev exit 1, chưa sinh nhãn gộp. Sau khi A bổ sung lý do độc lập, chạy lại merge, đo agreement trước phân xử. Chưa dùng giá trị nhãn test để tính toán; cần xác minh thời điểm chấm test trước khi xác nhận quy trình freeze."
       ],
       "claimed_paths": [
         "scripts/build_vn_pool.py",
