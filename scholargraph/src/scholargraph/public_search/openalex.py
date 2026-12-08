@@ -23,7 +23,9 @@ SELECT_FIELDS = (
     "id", "title", "doi", "publication_year", "abstract_inverted_index",
     "authorships", "primary_location", "open_access", "cited_by_count",
 )
-PAGE_SIZE = 25
+# Anonymous OpenAlex rejects cursor paging past page one (HTTP 401), so one page must hold the
+# largest cap_per_source the contract allows (contracts.Budget, 50). OpenAlex serves up to 100.
+PAGE_SIZE = 50
 NULLABLE_FIELDS = (
     "abstract", "publication_year", "doi", "arxiv_id", "venue", "pdf_url",
     "license", "open_access_status", "citation_count", "authors",

@@ -221,7 +221,31 @@ def cursor_payload(start, n, per_page, total, cursor):
             "results": [{"id": f"https://openalex.org/W{start+i}", "title": f"Synthetic {start+i}"} for i in range(n)]}
 
 
-def test_cursor_pool_bound_shared_deadline():
+@pytest.fixture
+def small_pages(monkeypatch):
+    """Force multi-page requests so the pagination guards stay covered."""
+    monkeypatch.setattr("scholargraph.public_search.openalex.PAGE_SIZE", 25)
+
+
+def test_largest_cap_fits_in_one_anonymous_page():
+    """Regression: OpenAlex answers 401 to a second cursor page without an API key."""
+    with pytest.raises(ValueError):
+        request(cap_per_source=51)
+    seen = []
+    def handler(req):
+        seen.append(req)
+        if req.url.params["cursor"] != "*":
+            return httpx.Response(401, json={"error": "API key required for cursor paging"})
+        n = int(req.url.params["per_page"])
+        return page_response(cursor_payload(100, n, n, 1000, "next"))
+    t, _, client = transport(handler)
+    with client:
+        found = search(request(cap_per_source=50), t)
+    assert found.status == "success" and len(found.records) == 50 and found.truncated is True
+    assert len(seen) == 1 and seen[0].url.params["per_page"] == "50"
+
+
+def test_cursor_pool_bound_shared_deadline(small_pages):
     seen = []
     def handler(req):
         seen.append(req)
@@ -241,7 +265,7 @@ def test_cursor_pool_bound_shared_deadline():
 
 @pytest.mark.parametrize("mutation", ["missing_cursor", "null_cursor", "repeat_cursor", "repeated_body",
                                     "duplicate_ids", "drift_count", "short_page", "wrong_per_page"])
-def test_pagination_failures(mutation):
+def test_pagination_failures(mutation, small_pages):
     seen = []
     first = cursor_payload(100, 25, 25, 1000, "next")
     second = cursor_payload(125, 25, 25, 1000, "unused")
@@ -289,7 +313,7 @@ def test_transport_errors(status, kind):
     assert len(seen) == 1 and "do-not-echo" not in found.error.message
 
 
-def test_timeout_shared_across_pages():
+def test_timeout_shared_across_pages(small_pages):
     calls = []
     def handler(req):
         calls.append(req)
@@ -423,7 +447,7 @@ def test_invalid_meta_types(key, value):
         parse_page(body(row), retrieved_at=NOW)
 
 
-def test_deadline_expires_before_next_page():
+def test_deadline_expires_before_next_page(small_pages):
     calls = []
     def handler(req):
         calls.append(req)
@@ -437,7 +461,7 @@ def test_deadline_expires_before_next_page():
     assert len(calls) == 1 and len(found.raw_references) == 1 and not found.records
 
 
-def test_second_page_record_index_is_global():
+def test_second_page_record_index_is_global(small_pages):
     calls = []
     first = cursor_payload(100, 25, 25, 1000, "next")
     second = cursor_payload(125, 5, 5, 1000, None)

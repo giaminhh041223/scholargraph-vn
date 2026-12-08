@@ -1,3 +1,9 @@
+# Sửa tìm kiếm OpenAlex và trang đồ thị · 08/12/2026
+
+NEXT_TASK: SG-033
+
+OpenAlex ẩn danh không còn cho lật trang cursor, nên tìm kiếm công khai với cap trên 25 bị lỗi. Đã lấy tối đa 50 bài trong một lần gọi, sửa màu chữ đầu trang /graph, thêm test hồi quy; toàn suite 1629 passed. Phiên này có xem phân bố nhãn test (chỉ số đếm từng mức), cần xét khi xác nhận freeze SG-034. Việc kế tiếp của nhóm không đổi: A bổ sung lý do cho 6 dòng dev unjudged. [Nhật ký](logs/SESSION-20261208-114-CLAUDE.md).
+
 # Khám phá tài liệu tham khảo · 03/12/2026
 
 NEXT_TASK: SG-033
